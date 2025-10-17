@@ -1,0 +1,28 @@
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="mb-3">
+      
+        <div class="mb-2">
+          <label class="form-label small">Title:</label>
+          <input formControlName="title" class="form-control" placeholder="New todo title" />
+        </div>      
+        <!-- Due Date -->
+        <div class="mb-2">
+            <label class="form-label small">Due Date:</label>
+            <input type="date" formControlName="dueDate" class="form-control" />
+        </div>
+
+        <!-- Status -->
+        <div class="mb-2">
+            <label class="form-label small">Status:</label>
+            <select formControlName="isCompleted" class="form-select">
+            <option [ngValue]="false">In Progress</option>
+            <option [ngValue]="true">Completed</option>
+            </select>
+        </div>
+      <div *ngIf="titleControl.touched && titleControl.invalid" class="text-danger small">
+        {{messages.TITLE_REQUIRED}}
+      </div>
+            <div *ngIf="dueDateControl.touched && dueDateControl.invalid" class="text-danger small">
+        {{messages.DUE_DATE_REQUIRED }}
+      </div>
+      <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Add</button>
+    </form>

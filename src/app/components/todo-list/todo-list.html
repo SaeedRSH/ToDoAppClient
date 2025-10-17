@@ -1,0 +1,57 @@
+<div class="container mt-3">
+  <h2>ToDo List</h2>
+  <button class="btn btn-success mb-3" (click)="openModal()">Add Todo</button>
+
+  <!-- Add ToDoItem Modal -->
+  <div class="modal fade" tabindex="-1" [ngClass]="{show: showModal}" [style.display]="showModal ? 'block' : 'none'" (click)="closeModal($event)">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+          <h5 class="modal-title">Add New Todo</h5>
+          <button type="button" class="btn-close" (click)="showModal = false"></button>
+      </div>
+      <div class="modal-body">
+          <todo-add (add)="handleAddModal($event)"></todo-add>
+      </div>
+      </div>
+  </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+<confirm-modal
+  [show]="showDeleteModal"
+  title="Confirm Delete"
+  message="Are you sure you want to delete this item?"
+  (confirm)="confirmDelete()"
+  (cancel)="closeDeleteModal()"
+></confirm-modal>
+
+
+<div *ngIf="todoService.loading()" class="mb-2">Loading...</div>
+<div *ngIf="todoService.errorMessage()" class="alert alert-danger">
+  {{ todoService.errorMessage() }}
+</div>
+<!-- Calling ToDo Table component under the shared folder -->
+<todo-table
+  [todos]="todoService.todos()"
+  [editId]="editId"
+  [editTitle]="editTitle"
+  [editDueDate]="editDueDate"
+  [editStatus]="editStatus"
+  (startEdit)="startEdit($event)"
+  (saveEdit)="saveEdit()"
+  (cancelEdit)="cancelEdit()"
+  (confirmDelete)="confirmDeleteModal($event)"
+  (editTitleChange)="editTitle = $event"
+  (editDueDateChange)="editDueDate = $event"
+  (editStatusChange)="editStatus = $event"
+></todo-table>
+
+
+  <div *ngIf="todoService.todos().length === 0 && !todoService.loading()" class="mt-2">
+  {{constantMessages.TODOADDFORM.Empty_TODOList}}
+  </div>
+</div>
+
+
+
